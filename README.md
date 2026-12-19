@@ -1,6 +1,6 @@
 # Currency Converter
 
-A simple, responsive web-based currency converter that allows users to convert between US Dollars (USD) and Brazilian Reais (BRL). The application fetches real-time exchange rates and performs the conversion seamlessly.
+A simple, responsive web-based currency converter that allows users to convert between Brazilian Reais (BRL), US Dollars (USD) and Euros (EUR). Rates refresh every minute while the page is open, and the result updates as you type.
 
 ## Demo
 
@@ -10,10 +10,11 @@ You can view the live version of the project here: [Currency Converter](https://
 
 ## Features
 
-- Convert between USD and BRL, or vice versa.
-- Real-time exchange rates using an API.
-- Clean, responsive design.
-- Easy-to-use interface with input validation.
+- Convert between BRL, USD and EUR, typing in either amount.
+- Rates refreshed every minute, with a "last updated" time and a countdown.
+- Falls back to a daily rate, clearly labelled, when live rates are unavailable.
+- Accepts both `1.234,56` and `1,234.56`.
+- Responsive, keyboard-accessible design.
 
 ---
 
@@ -34,20 +35,17 @@ The project consists of three main files:
 
 ## How to Use
 
-1. **Enter the amount** in the input field.
-2. **Choose the conversion direction**:
-   - By default, the conversion is from BRL to USD.
-   - Click the "Switch" button to toggle between BRL → USD and USD → BRL.
-3. Click the **"Convert" button**.
-4. View the converted amount displayed below the button.
+1. **Choose the currencies** on each side.
+2. **Type an amount** on either side. The other side updates immediately.
+3. Use the round **switch button** to swap the currencies.
 
 ---
 
 ## Technical Details
 
-- **Exchange Rate API**: The app fetches real-time exchange rates from the [ExchangeRate API](https://www.exchangerate-api.com).
-- **Logic**: Conversion rates are dynamically fetched and calculated based on user input.
-- **Responsive Design**: Works on desktops, tablets, and mobile devices.
+- **Live rates**: [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas), without an API key. Each refresh is one request for USD-BRL and EUR-BRL; EUR-USD is calculated from them. The rate is the midpoint between the buying and selling prices.
+- **Fallback**: [ExchangeRate-API](https://www.exchangerate-api.com), updated once a day. Live rates from the last 24 hours are preferred over it.
+- **Saving quota**: refreshing pauses while the tab is in the background, the latest rates are kept in `localStorage`, and after a "quota exceeded" answer (HTTP 429) the page waits 10 minutes before trying again.
 
 ---
 
@@ -76,7 +74,6 @@ The project consists of three main files:
 ## Future Improvements
 
 - Add support for more currencies.
-- Enhance error handling for API failures.
 - Add unit tests for JavaScript functions.
 
 ---
@@ -89,5 +86,6 @@ Contributions are welcome! Feel free to open an issue or submit a pull request.
 
 ## Acknowledgments
 
-- [ExchangeRate API](https://www.exchangerate-api.com) for providing exchange rate data.
+- [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas) for providing live exchange rates.
+- [ExchangeRate API](https://www.exchangerate-api.com) for providing the daily fallback rates.
 - [MDN Web Docs](https://developer.mozilla.org/en-US/) for helpful documentation.
