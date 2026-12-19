@@ -113,12 +113,12 @@ body[data-status="error"] #status-main {
 }
 
 .side[data-currency="BRL"] {
-  background: #f6c62f;
-  color: #231c02;
+  background: #6f2a8f;
+  color: #ffffff;
 }
 
 .side[data-currency="USD"] {
-  background: #0f5c43;
+  background: #c4262e;
   color: #ffffff;
 }
 
