@@ -4,13 +4,13 @@ Convert between Brazilian reais, US dollars and euros, with rates that refresh e
 
 ### 👉 [Open the converter](https://gabrielgrc.github.io/currency-converter/)
 
-![The converter showing 100 BRL converted to USD, with a yellow half for BRL and a green half for USD](preview.png)
+![The converter showing 100 BRL converted to USD, with a purple half for BRL and a red half for USD](preview.png)
 
 ## ✨ Features
 
 - 🔄 **Fresh rates:** updates every minute, with a "last updated" time and a countdown to the next one.
 - ⚡ **Instant results:** type on either side and the other side updates right away.
-- 🎨 **A colour for each currency:** 🟡 BRL, 🟢 USD and 🔵 EUR.
+- 🎨 **A colour for each currency:** 🟣 BRL, 🔴 USD and 🔵 EUR.
 - 📈 **Rate changes:** see how much each rate moved since the last update.
 - 🔢 **Flexible number formats:** `1.234,56` and `1,234.56` both work.
 - 🛟 **Backup rates:** if live rates are unavailable, the page says so and uses the most recent rates it can get.
