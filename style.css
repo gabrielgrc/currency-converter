@@ -1,58 +1,309 @@
+:root {
+  --paper: #ffffff;
+  --ink: #14241e;
+  --muted: #52635b;
+  --line: #d5ddd8;
+  --warning: #9a3412;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
-}
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #f3f4f6;
-}
-.converter-container {
-  background-color: #ffffff;
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 10px;
-  align-items: center;
-  margin-top: 1rem;
-}
-input[type="number"] {
-  padding: 0.5rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  width: 100%;
-}
-button {
-  background-color: #2563eb;
-  color: white;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-button:hover {
-  background-color: #1e40af;
-}
-.currency-label {
-  text-align: center;
-  font-size: 1.2rem;
-  font-weight: bold;
 }
 
-.currency-select {
-  padding: 0.5rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  width: 100%;
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Header and "last updated" indicator */
+
+.top-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem);
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+#status-main {
+  font-weight: 600;
+}
+
+#status-detail {
+  color: var(--muted);
+}
+
+body[data-status="stale"] #status-main,
+body[data-status="daily"] #status-main,
+body[data-status="error"] #status-main {
+  color: var(--warning);
+}
+
+#retry-button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.refresh-track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--line);
+}
+
+#refresh-progress {
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Converter: each half takes the colour of its currency */
+
+.converter {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-width: 0;
+  min-height: 24rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  transition: background-color 0.25s;
+}
+
+.side[data-currency="BRL"] {
+  background: #f6c62f;
+  color: #231c02;
+}
+
+.side[data-currency="USD"] {
+  background: #0f5c43;
+  color: #ffffff;
+}
+
+.side[data-currency="EUR"] {
+  background: #2743b8;
+  color: #ffffff;
+}
+
+#to-side {
+  padding-left: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.currency {
+  display: grid;
+  justify-items: start;
+}
+
+.currency select {
+  margin-left: -0.15rem;
+  padding-right: 2.25rem;
+  border: 0;
+  background: none;
+  font-size: 2.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Chevron drawn over the select */
+.currency {
+  position: relative;
+}
+
+.currency::after {
+  content: "";
+  position: absolute;
+  left: 5.9rem;
+  top: 2.65rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.currency option {
+  background: #ffffff;
+  color: #14241e;
+  font-size: 1rem;
+}
+
+.amount {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  background: none;
+  /* script.js narrows the letterforms, then the size, so long numbers fit */
+  font-size: var(--amount-size, clamp(3.5rem, 9vw, 8.5rem));
+  font-stretch: var(--amount-width, 100%);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.unit-rate {
+  min-height: 1.4em;
+  font-size: 1.125rem;
+}
+
+#switch-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+#switch-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Reference rates */
+
+.rates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem 3rem;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.rates dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+}
+
+.rates dt,
+.source {
+  color: var(--muted);
+}
+
+.rates dd {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.rates small {
+  display: block;
+  min-height: 1.4em;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.source {
+  max-width: 22rem;
+  font-size: 0.875rem;
+}
+
+.source a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.amount:focus-visible {
+  outline: none;
+  box-shadow: 0 4px 0 currentColor;
+}
+
+#switch-button:focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+@media (max-width: 720px) {
+  .converter {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .side,
+  #to-side {
+    gap: 0.75rem;
+    min-height: 15rem;
+    padding: 1.75rem 1.25rem;
+  }
+
+  #switch-button {
+    left: auto;
+    right: 1.25rem;
+    transform: translateY(-50%) rotate(90deg);
+  }
+
+  .amount {
+    font-size: var(--amount-size, 4rem);
+  }
+
+  .rates dl {
+    gap: 1rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+
+  .refresh-track {
+    visibility: hidden;
+  }
 }
