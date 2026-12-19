@@ -1,91 +1,79 @@
-# Currency Converter
+# 💱 Currency Converter
 
-A simple, responsive web-based currency converter that allows users to convert between Brazilian Reais (BRL), US Dollars (USD) and Euros (EUR). Rates refresh every minute while the page is open, and the result updates as you type.
+Convert between Brazilian reais, US dollars and euros, with rates that refresh every minute.
 
-## Demo
+### 👉 [Open the converter](https://gabrielgrc.github.io/currency-converter/)
 
-You can view the live version of the project here: [Currency Converter](https://gabrielgrc.github.io/currency-converter/)
+![The converter showing 100 BRL converted to USD, with a yellow half for BRL and a green half for USD](preview.png)
 
----
+## ✨ Features
 
-## Features
+- 🔄 **Fresh rates:** updates every minute, with a "last updated" time and a countdown to the next one.
+- ⚡ **Instant results:** type on either side and the other side updates right away.
+- 🎨 **A colour for each currency:** 🟡 BRL, 🟢 USD and 🔵 EUR.
+- 📈 **Rate changes:** see how much each rate moved since the last update.
+- 🔢 **Flexible number formats:** `1.234,56` and `1,234.56` both work.
+- 🛟 **Backup rates:** if live rates are unavailable, the page says so and uses the most recent rates it can get.
+- 📱 **Any screen:** works on desktop, tablet and phone.
 
-- Convert between BRL, USD and EUR, typing in either amount.
-- Rates refreshed every minute, with a "last updated" time and a countdown.
-- Falls back to a daily rate, clearly labelled, when live rates are unavailable.
-- Accepts both `1.234,56` and `1,234.56`.
-- Responsive, keyboard-accessible design.
+## 🕹️ How to use
 
----
+1. Choose a currency on each side.
+2. Type an amount on either side.
+3. Press the round button in the middle to switch the currencies.
 
-## Project Structure
+## 🚀 Run it locally
 
-The project consists of three main files:
+There is nothing to install or build.
 
-- **`index.html`**  
-  The main structure of the web page, including input fields, buttons, and containers for displaying the conversion results.
+```bash
+git clone https://github.com/gabrielgrc/currency-converter.git
+cd currency-converter
+```
 
-- **`style.css`**  
-  Provides a clean and modern design for the web app, including responsive layout and button hover effects.
+Then open `index.html` in your browser. You need an internet connection to load the rates.
 
-- **`script.js`**  
-  Contains all the logic for fetching exchange rates, handling currency conversions, and dynamically updating the UI.
+## ⚙️ How the rates work
 
----
+| | Source | Updates | When it is used |
+|---|---|---|---|
+| 🟢 **Live** | [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas) | Every minute | By default |
+| 🟠 **Saved** | Last live rates, kept in your browser | – | When an update fails and they are less than 24 hours old |
+| 📅 **Daily** | [ExchangeRate-API](https://www.exchangerate-api.com) | Once a day | When there are no recent live rates |
 
-## How to Use
+- 🧮 The live rate is the midpoint between the buying and selling prices. EUR to USD is calculated from the two BRL rates.
+- 😴 Updates pause while the tab is in the background.
+- ⏳ If AwesomeAPI reports that its request quota was exceeded, the page waits 10 minutes before trying again.
 
-1. **Choose the currencies** on each side.
-2. **Type an amount** on either side. The other side updates immediately.
-3. Use the round **switch button** to swap the currencies.
+> ⚠️ These are reference rates. Banks and card issuers add their own margin.
 
----
+## 🛠️ Built with
 
-## Technical Details
+Plain **HTML**, **CSS** and **JavaScript**, with no frameworks or dependencies. The typeface is [Archivo](https://fonts.google.com/specimen/Archivo), loaded from Google Fonts.
 
-- **Live rates**: [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas), without an API key. Each refresh is one request for USD-BRL and EUR-BRL; EUR-USD is calculated from them. The rate is the midpoint between the buying and selling prices.
-- **Fallback**: [ExchangeRate-API](https://www.exchangerate-api.com), updated once a day. Live rates from the last 24 hours are preferred over it.
-- **Saving quota**: refreshing pauses while the tab is in the background, the latest rates are kept in `localStorage`, and after a "quota exceeded" answer (HTTP 429) the page waits 10 minutes before trying again.
+## 📁 Project structure
 
----
+```text
+currency-converter/
+├── index.html            Page structure
+├── style.css             Colours, layout and responsive design
+├── script.js             Rates, conversion and the update timer
+├── favicon.svg           Browser tab icon
+├── apple-touch-icon.png  Home screen icon for iPhone and iPad
+├── preview.png           Screenshot used in this README
+└── README.md
+```
 
-## Installation and Setup
+## 🗺️ Ideas for the future
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/gabrielgrc/currency-converter.git
+- 🌍 More currencies
+- 📊 A chart of recent rates
+- 🧪 Automated tests
 
-2. Navigate to the project folder:
-   ```bash
-   cd currency-converter
+## 🤝 Contributing
 
-3. Open the index.html file in your browser.
+Found a bug or have an idea? [Open an issue](https://github.com/gabrielgrc/currency-converter/issues) or send a pull request.
 
----
+## 👤 Author
 
-## Technologies Used
-
-- **HTML5** for structure. 
-- **CSS3** for styling.
-- **JavaScript** for logic and API integration.
-
----
-
-## Future Improvements
-
-- Add support for more currencies.
-- Add unit tests for JavaScript functions.
-
----
-
-## Contributions
-
-Contributions are welcome! Feel free to open an issue or submit a pull request.
-
----
-
-## Acknowledgments
-
-- [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas) for providing live exchange rates.
-- [ExchangeRate API](https://www.exchangerate-api.com) for providing the daily fallback rates.
-- [MDN Web Docs](https://developer.mozilla.org/en-US/) for helpful documentation.
+Made by [@gabrielgrc](https://github.com/gabrielgrc).
